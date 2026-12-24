@@ -1,0 +1,23 @@
+---
+// WebP renditions from public/img with srcset. Paths are relative on purpose: the demo is published in a sub-folder.
+interface Props {
+  name: string; widths: number[]; sizes: string; alt: string; width: number; height: number;
+  priority?: boolean; class?: string; position?: string;
+}
+const { name, widths, sizes, alt, width, height, priority = false, class: cls, position } = Astro.props;
+const srcset = widths.map((w) => `img/${name}-${w}.webp ${w}w`).join(", ");
+const fallback = `img/${name}-${widths[Math.min(1, widths.length - 1)]}.webp`;
+---
+<img
+  class={cls}
+  src={fallback}
+  srcset={srcset}
+  sizes={sizes}
+  alt={alt}
+  width={width}
+  height={height}
+  loading={priority ? undefined : "lazy"}
+  decoding={priority ? undefined : "async"}
+  fetchpriority={priority ? "high" : undefined}
+  style={position ? `object-position:${position}` : undefined}
+/>

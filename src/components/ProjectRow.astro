@@ -1,0 +1,30 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { contacts, type Project } from "../data/site";
+interface Props { p: Project; index: number; }
+const { p, index } = Astro.props;
+---
+<li class="row" id={p.id} data-row data-city={p.city} data-type={p.type} data-reveal style={`--reveal-delay:${index * 40}ms`}>
+  <div class="row__media">
+    <img
+      src={`img/${p.img}-${p.widths[1]}.webp`}
+      srcset={p.widths.map((w) => `img/${p.img}-${w}.webp ${w}w`).join(", ")}
+      sizes="(min-width: 1024px) 34vw, 92vw"
+      width="720" height="480" alt={p.alt} loading="lazy" decoding="async"
+    />
+  </div>
+  <div class="row__body">
+    <h4 class="row__name">{p.name}</h4>
+    <p class="row__address">{p.address}</p>
+    <dl class="facts">
+      <div><dt>Здача</dt><dd>{p.quarter} кв. {p.year}</dd></div>
+      <div><dt>Поверховість</dt><dd>{p.floors}</dd></div>
+      <div><dt>Статус</dt><dd>{p.status}</dd></div>
+      <div class="facts__price"><dt>Ціна</dt><dd>{p.price}</dd></div>
+    </dl>
+    <div class="row__actions">
+      <a class="btn btn--primary" href={contacts.telegram} target="_blank" rel="noopener noreferrer" data-rec="UX-R003,UX-R006">Запитати про ЖК<span class="visually-hidden"> {p.name} у Telegram</span></a>
+      <FutureLink class="btn btn--ghost" note="Розділ в розробці">Детальніше<span class="visually-hidden"> про {p.name}</span></FutureLink>
+    </div>
+  </div>
+</li>

@@ -1,0 +1,49 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { contacts, offices, socials } from "../data/site";
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="logo" href="#top" aria-label="Там Де Дім, на початок сторінки"><img src="logo.svg" width="150" height="49" alt="Там Де Дім" loading="lazy" /></a>
+      <p class="small">Забудовник у Тернополі та Львові</p>
+    </div>
+    <nav aria-label="Розділи сторінки">
+      <h2 class="footer-title">На сторінці</h2>
+      <ul class="plain-list">
+        <li><a href="#projects">Проєкти</a></li>
+        <li><a href="#payment">Розтермінування</a></li>
+        <li><a href="#about">Про компанію</a></li>
+        <li><a href="#contacts">Контакти</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Розділи, що з'являться">
+      <h2 class="footer-title">Скоро</h2>
+      <ul class="plain-list">
+        <li><FutureLink note="Розділ в розробці">Акції та новини</FutureLink></li>
+        <li><FutureLink note="Розділ в розробці">Вакансії</FutureLink></li>
+        <li><FutureLink note="Розділ в розробці">Про компанію (сторінка)</FutureLink></li>
+        <li><FutureLink note="Розділ в розробці">Умови єВідновлення</FutureLink></li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="footer-title">Зв'язок</h2>
+      <ul class="plain-list">
+        <li><a href={contacts.phoneHref}>{contacts.phoneText}</a></li>
+        <li><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+        <li><a href={contacts.telegram} target="_blank" rel="noopener noreferrer">Telegram-бот</a></li>
+      </ul>
+      <ul class="plain-list plain-list--inline" aria-label="Соцмережі" data-rec="SM-R006">
+        {socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__base">
+    <p class="small">© Там Де Дім</p>
+    <p class="small">{offices.map((o) => `${o.city}, ${o.street}`).join("; ")}</p>
+  </div>
+</footer>
+<div class="bottom-bar" data-rec="GA-R002,MA-R002" aria-label="Швидкий зв'язок">
+  <a class="btn btn--primary" href={contacts.phoneHref} data-rec="UX-R001">Зателефонувати</a>
+  <a class="btn btn--ghost" href={contacts.telegram} target="_blank" rel="noopener noreferrer">Telegram</a>
+</div>

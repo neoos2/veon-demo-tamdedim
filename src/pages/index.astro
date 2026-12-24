@@ -1,0 +1,211 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ProjectRow from "../components/ProjectRow.astro";
+import Img from "../components/Img.astro";
+import { contacts, offices, socials, mapUrl, projects, years, plural } from "../data/site";
+
+const title = "Забудовник „Там Де Дім“: новобудови Тернополя і Львова";
+const description = "Вісім ЖК і БЦ у Тернополі та Львові: ціни від забудовника, здача 2027–2031, розтермінування до 24 місяців без відсотків. Тел. 067 350 31 13.";
+const advantages = ["Раціональне використання площі", "Власний простір для авто", "Благоустрій", "Автономне опалення", "Прозорість і законність", "Енергозбереження"];
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "Там Де Дім",
+      telephone: "+380673503113",
+      email: contacts.email,
+      sameAs: socials.map((s) => s.url),
+      address: [
+        { "@type": "PostalAddress", addressLocality: "Тернопіль", streetAddress: "вул. Родини Барвінських, 3", addressCountry: "UA" },
+        { "@type": "PostalAddress", addressLocality: "Львів", streetAddress: "просп. Свободи, 12, оф. 4", addressCountry: "UA" },
+      ],
+    },
+    {
+      "@type": "ItemList",
+      itemListElement: projects.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Place", name: p.name, address: p.address } })),
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <link slot="head" rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+
+  <Section id="top" class="hero" rec="UX-R002,UX-R003,UX-R007" label="Про нас">
+    <div class="container hero__top">
+      <h1 class="hero__title">Вісім адрес від забудовника в&nbsp;Тернополі та&nbsp;Львові</h1>
+      <div class="hero__aside">
+        <p class="lead">Сім ЖК і один бізнес-центр: ціна «від», здача 2027–2031, розтермінування без відсотків.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={contacts.phoneHref}>Зателефонувати</a>
+          <a class="btn btn--ghost" href={contacts.telegram} target="_blank" rel="noopener noreferrer">Написати в Telegram</a>
+        </div>
+        <p class="small hero__hours">{contacts.hoursFull}. Telegram — це бот.</p>
+        <a class="textlink" href="#projects">Обрати ЖК</a>
+      </div>
+    </div>
+    <figure class="hero__figure">
+      <div class="hero__frame">
+        <picture>
+          <source media="(max-width: 767px)" srcset="img/tarnavsky-m-480.webp 480w, img/tarnavsky-m-720.webp 720w, img/tarnavsky-m-960.webp 960w" sizes="100vw" />
+          <img
+            class="hero__img"
+            src="img/tarnavsky-wide-1440.webp"
+            srcset="img/tarnavsky-wide-640.webp 640w, img/tarnavsky-wide-960.webp 960w, img/tarnavsky-wide-1440.webp 1440w, img/tarnavsky-wide-1920.webp 1920w, img/tarnavsky-wide-2560.webp 2560w"
+            sizes="100vw" width="2560" height="1243" fetchpriority="high"
+            alt="Візуалізація ЖК «Tarnavsky»: двір з майданчиками між будинками з цегли й світлої штукатурки"
+          />
+        </picture>
+      </div>
+      <div class="container hero__meta">
+        <figcaption class="small">ЖК «Tarnavsky», вул. Тарнавського, 7. Візуалізація</figcaption>
+        <nav aria-label="Роки здачі" class="index">
+          <ul class="index__list">
+            {years.map((y) => (
+              <li>
+                <a class="index__link" href={`#y${y.year}`} data-year-link>
+                  <span class="index__year">{y.year}</span>
+                  <span class="index__count">{y.items.length} {plural(y.items.length)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </figure>
+  </Section>
+
+  <Section id="projects" class="projects" rec="UX-R006,UX-R003,UX-R007" label="Проєкти">
+    <div class="container">
+      <div class="projects__head">
+        <h2 class="h2">Вісім адрес за строком здачі</h2>
+        <p class="small projects__note">Ціни «від» за даними сайту компанії; точну вартість уточнюйте в менеджера.</p>
+      </div>
+      <div class="filters" data-filters role="group" aria-label="Фільтр проєктів">
+        <div class="filters__group" role="group" aria-label="Місто">
+          <button type="button" class="chip" data-filter="city" data-value="all" aria-pressed="true">Усі міста</button>
+          <button type="button" class="chip" data-filter="city" data-value="Тернопіль" aria-pressed="false">Тернопіль</button>
+          <button type="button" class="chip" data-filter="city" data-value="Львів" aria-pressed="false">Львів</button>
+        </div>
+        <div class="filters__group" role="group" aria-label="Тип">
+          <button type="button" class="chip" data-filter="type" data-value="all" aria-pressed="true">Усі типи</button>
+          <button type="button" class="chip" data-filter="type" data-value="Житло" aria-pressed="false">Житло</button>
+          <button type="button" class="chip" data-filter="type" data-value="Комерція" aria-pressed="false">Комерція</button>
+        </div>
+        <p class="small filters__count" role="status" aria-live="polite" data-count>Адрес: {projects.length}</p>
+      </div>
+      <div class="registry" data-registry>
+        {years.map((y) => (
+          <div class="year-group" id={`y${y.year}`} data-group>
+            <div class="year-group__col">
+              <h3 class="year"><span class="visually-hidden">Здача </span>{y.year}</h3>
+            </div>
+            <ol class="rows">
+              {y.items.map((p, i) => <ProjectRow p={p} index={i} />)}
+            </ol>
+          </div>
+        ))}
+      </div>
+      <p class="registry__empty" data-empty hidden>За цими умовами адрес немає. Змініть фільтр.</p>
+    </div>
+  </Section>
+
+  <Section id="payment" class="payment" rec="UX-R004,UX-R003,GA-R002,MA-R002" label="Умови купівлі">
+    <div class="container">
+      <h2 class="h2">Перший внесок 30%, решта рівними платежами</h2>
+      <div class="payment__grid">
+        <p class="payment__big" aria-label="30% перший внесок"><span class="payment__num" aria-hidden="true">30%</span><span class="payment__cap">перший внесок</span></p>
+        <ul class="payment__facts">
+          <li>Решта рівними платежами до 12 або 24 місяців, залежно від об'єкта.</li>
+          <li>Без прихованих відсотків і комісій.</li>
+          <li>Акційну ціну бронюємо на 3 дні.</li>
+          <li class="payment__evid">
+            <img src="img/sportyvnyj-480.webp" srcset="img/sportyvnyj-480.webp 480w, img/sportyvnyj-720.webp 720w" sizes="(min-width: 768px) 160px, 120px" width="480" height="320" alt="ЖК «Спортивний», візуалізація" loading="lazy" decoding="async" />
+            <span>єВідновлення: офіційний партнер програми, ЖК «Спортивний». <a class="textlink textlink--field" href="#zhk-sportyvnyj">До ЖК у реєстрі</a></span>
+          </li>
+        </ul>
+      </div>
+      <div class="payment__actions">
+        <a class="btn btn--on-field" href={contacts.phoneHref}>Уточнити умови</a>
+        <a class="btn btn--ghost-on-field" href={contacts.telegram} target="_blank" rel="noopener noreferrer">Написати в Telegram</a>
+        <FutureLink class="btn btn--ghost-on-field" note="З'явиться в повній версії сайту">Калькулятор платежів</FutureLink>
+      </div>
+      <p class="small payment__hours">Дзвінки {contacts.hoursFull}. Поза годинами пишіть у Telegram або на {contacts.email}.</p>
+    </div>
+  </Section>
+
+  <Section id="advantages" class="advantages" label="Що закладаємо в проєкти">
+    <div class="container advantages__grid">
+      <figure class="advantages__figure">
+        <Img name="advantages" widths={[640, 960, 1441]} sizes="(min-width: 1024px) 44vw, 92vw" width={1441} height={736} alt="Візуалізація: сходи до двору, паркування й кафе на першому поверсі житлового будинку" />
+        <figcaption class="small">Візуалізація: сходи, паркування й кафе біля будинку</figcaption>
+      </figure>
+      <div class="advantages__text">
+        <h2 class="h2">Що закладаємо в проєкти</h2>
+        <ul class="advantages__list">
+          {advantages.map((a) => <li data-reveal>{a}</li>)}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="about" class="about" label="Про компанію">
+    <div class="container">
+      <h2 class="h2 about__title">З 2018 року в Тернополі, з 2021 — у Львівській області</h2>
+      <div class="about__grid">
+        <div class="about__main">
+          <ol class="timeline">
+            <li><span class="timeline__year">2018</span><span>заснування компанії</span></li>
+            <li><span class="timeline__year">2021</span><span>перші об'єкти у Львівській області</span></li>
+            <li><span class="timeline__year">2026</span><span>ребрендинг</span></li>
+          </ol>
+          <blockquote class="quote">
+            <p>9 років на ринку, 8 зданих об'єктів, 91% зданих вчасно, 70 610 м² реалізовано</p>
+            <footer class="small">За даними компанії, сторінка «Про компанію»</footer>
+          </blockquote>
+          <p class="about__note">Вісім адрес із розкладу вище ще попереду: їхня здача 2027–2031. Вісім зданих об'єктів у цитаті — це вже зроблене компанією раніше.</p>
+        </div>
+        <figure class="about__figure">
+          <Img name="about" widths={[480, 720, 1080]} sizes="(min-width: 1024px) 36vw, 92vw" width={1080} height={810} alt="Зварювальник у захисній масці та помаранчевому жилеті працює на будівельному майданчику" />
+          <figcaption class="small">Кадр із відео компанії</figcaption>
+        </figure>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="contacts" class="contacts" rec="UX-R003" label="Контакти">
+    <div class="container">
+      <h2 class="h2">Два офіси, один номер</h2>
+      <div class="contacts__grid"><div class="contacts__main">
+      <p class="contacts__phone"><a class="phone-big" href={contacts.phoneHref}>{contacts.phoneText}</a></p>
+      <p class="small contacts__hours">{contacts.hoursFull}</p>
+      <ul class="contacts__channels">
+        <li><a class="btn btn--ghost" href={contacts.telegram} target="_blank" rel="noopener noreferrer">Telegram-бот</a><span class="small">Бот приймає звернення, живої відповіді не обіцяємо.</span></li>
+        <li><a class="btn btn--ghost" href={`mailto:${contacts.email}`}>{contacts.email}</a><span class="small">Для звернень поза годинами.</span></li>
+      </ul>
+      </div>
+      <div class="offices">
+        {offices.map((o) => (
+          <article class="office">
+            <h3 class="office__city">{o.city}</h3>
+            <p class="office__role">{o.role}</p>
+            <p class="office__addr">{o.street}</p>
+            <a class="textlink" href={mapUrl(o.query)} target="_blank" rel="noopener noreferrer">Маршрут<span class="visually-hidden"> до офісу, {o.city}</span></a>
+          </article>
+        ))}
+      </div></div>
+      <ul class="plain-list plain-list--inline contacts__socials" aria-label="Соцмережі">
+        {socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></li>)}
+      </ul>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+  <script>import "../scripts/ui.ts";</script>
+</Base>

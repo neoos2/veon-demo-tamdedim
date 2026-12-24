@@ -1,0 +1,65 @@
+/* Hallmark · shape: poster · genre: editorial · theme: custom · job: buy (+visit) · idea: "розклад новосіль: вісім адрес під роками здачі" · vibe: "штукатурка, графіт, мідні роки, спокійний реєстр"
+ * paper: #F2EFE9 · accent: #9E6F3C / #7F572C · display: Fixel Display · body: Fixel Text · hero: poster, H1 over an unveiled panorama, handover-year index · nav: logo, 5 anchors, phone number as primary control · footer: light, anchors + future links + socials, no year · imagery: client photos and renders · signature: large copper years that stay put while the addresses of their year pass beneath
+ * axes: light/grotesk-sans/warm · posture: committed (graphite field on #payment) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, motion is deliberately limited to five quiet effects from the concept */
+/* Hallmark · waive 23 · .year, .timeline__year, .payment__num · the copper years are the approved signature of the concept (design/concept.md, point 4) · accent is large-text only, contrast 3:1+ */
+/* Client design tokens: filled from design/concept.md (veon-concept: colors, fonts). */
+@font-face { font-family: "Fixel Display"; font-weight: 300; font-style: normal; font-display: swap; src: url("../assets/fonts/FixelDisplay-Light.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Display"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/FixelDisplay-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Text"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/FixelText-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Text"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/FixelText-Bold.woff2") format("woff2"); }
+
+:root {
+  /* colour roles */
+  --color-bg: #F2EFE9;
+  --color-surface-2: #E6E0D5;
+  --color-text: #1F2433;
+  --color-text-muted: #575D6B;
+  --color-field: #2D3449;
+  --color-accent: #9E6F3C;
+  --color-primary: #7F572C;
+  --color-primary-hover: color-mix(in srgb, var(--color-primary) 86%, var(--color-text));
+  --color-on-primary: var(--color-bg);
+  --color-accent-on-field: #D9AE7B;
+  --color-rule: #CFC7B8;
+  --color-rule-on-field: color-mix(in srgb, var(--color-bg) 22%, transparent);
+  --color-focus: #7A4A12;
+  --color-focus-on-field: var(--color-accent-on-field);
+
+  /* type */
+  --font-display: "Fixel Display", system-ui, sans-serif;
+  --font-body: "Fixel Text", system-ui, sans-serif;
+  --fs-year: clamp(4.5rem, 1.5rem + 9.5vw, 8rem);
+  --fs-h1: clamp(2.5rem, 1rem + 4.7vw, 5.25rem);
+  --fs-h2: clamp(2rem, 1rem + 2.8vw, 3.25rem);
+  --fs-h3: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
+  --fs-body: clamp(1.0625rem, 1.03rem + 0.1vw, 1.125rem);
+  --fs-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --fs-lead: clamp(1.1875rem, 1.1rem + 0.45vw, 1.375rem);
+  --fs-index: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem);
+  --lh-body: 1.55;
+  --lh-display: 1.05;
+
+  /* shape and motion */
+  --radius: 2px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 420ms;
+  --dur-fast: 120ms;
+  --dur-mid: 220ms;
+
+  /* spacing (4/8 rhythm) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 40px; --s-7: 64px; --s-8: 96px; --s-9: 144px;
+  --gap: 24px;
+  --space: clamp(20px, 5vw, 64px);
+  --container: 1360px;
+  --section-y: clamp(72px, 4rem + 6vw, 144px);
+  --header-h: 64px;
+  --header-full: 80px;
+  --control-h: 48px;
+  --bar-h: 72px;
+
+  /* breakpoints (documented; media queries use the same values): 48em = 768, 64em = 1024, 90em = 1440 */
+  font-variant-numeric: normal;
+  font-synthesis: none;
+}
+

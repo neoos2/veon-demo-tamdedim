@@ -1,0 +1,38 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icons from "./Icons.astro";
+import { contacts, nav } from "../data/site";
+---
+<header class="site-header" data-header>
+  <div class="site-header__bar container">
+    <a class="logo" href="#top" aria-label="Там Де Дім, на початок сторінки">
+      <img src="logo.svg" width="150" height="49" alt="Там Де Дім" />
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Основна навігація" data-nav>
+      <ul class="nav__list">
+        {nav.map((item) => (
+          <li>
+            {item.href
+              ? <a class="nav__link" href={item.href}>{item.label}</a>
+              : <FutureLink class="nav__link" note="Розділ в розробці">{item.label}</FutureLink>}
+          </li>
+        ))}
+      </ul>
+      <div class="nav__contact">
+        <a class="nav__tel" href={contacts.phoneHref} data-rec="UX-R001,UX-R007">
+          <span class="nav__tel-num">{contacts.phoneText}</span>
+          <span class="nav__tel-hours">{contacts.hours}</span>
+        </a>
+        <a class="icon-btn" href={contacts.telegram} target="_blank" rel="noopener noreferrer" aria-label="Написати в Telegram (бот)"><Icons name="telegram" /></a>
+      </div>
+    </nav>
+    <div class="site-header__tools">
+      <a class="icon-btn icon-btn--phone" href={contacts.phoneHref} aria-label={`Зателефонувати ${contacts.phoneText}`} data-rec="UX-R001,GA-R002,MA-R002"><Icons name="phone" /></a>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
+        <span class="menu-btn__open"><Icons name="menu" /></span>
+        <span class="menu-btn__close"><Icons name="close" /></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+  </div>
+</header>
